@@ -21,6 +21,7 @@ bool SearechElement(int Arr[],int  iLength, int iNo)
         iStart++;
         iEnd--;
     }
+    return bFlag;
 
 // TIME CMPLEXCITY = O(N/2)
 
