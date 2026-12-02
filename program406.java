@@ -11,6 +11,7 @@ public class program406
         aobj.add(51);
         aobj.add(101);
         aobj.add(111);
+        aobj.add(51);
 
         System.out.println(aobj);
 
