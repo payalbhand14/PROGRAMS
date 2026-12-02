@@ -12,7 +12,5 @@ public class program414
         aobj.add(101);
         aobj.add(111);
 
-        
-
     }
 }
