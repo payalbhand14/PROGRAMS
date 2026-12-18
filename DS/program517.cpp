@@ -33,7 +33,7 @@ class SinglyLL
         void DeleteFirst()
         {}
 
-        void DeleteFLast()
+        void DeleteLast()
         {}
 
         void DeleteAtPos(int iPOs)
@@ -54,7 +54,7 @@ class SinglyLL
 int main()
 {
     SinglyLL obj;
-    
+
 
     return EXIT_SUCCESS;
 }

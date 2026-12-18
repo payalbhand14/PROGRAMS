@@ -74,7 +74,7 @@ class SinglyLL
         void DeleteFirst()
         {}
 
-        void DeleteFLast()
+        void DeleteLast()
         {}
 
         void DeleteAtPos(int iPOs)
