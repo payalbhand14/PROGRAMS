@@ -1,3 +1,4 @@
+
 #include<iostream>
 using namespace std;
 
@@ -27,13 +28,97 @@ class DoublyLL
         }
 
         void InsertFirst(int iNo)
-        {}
+        {
+            PNODE newn = NULL;
+
+            newn = new NODE;
+            
+            newn -> data = iNo;
+            newn -> next = NULL;
+            newn -> prev = NULL;
+
+            if(first = NULL)
+            {
+                first = newn;
+            }
+            else
+            {
+                newn -> next = first;
+                first -> prev = newn;
+                first = newn;
+            }
+            
+
+        }
 
         void InsertLast(int iNo)
-        {}
+        {
+            PNODE newn = NULL;
+            PNODE temp = NULL;
+
+            newn = new NODE;
+            
+            newn -> data = iNo;
+            newn -> next = NULL;
+            newn -> prev = NULL;
+
+            if(first = NULL)
+            {
+                first = newn;
+            }
+            else
+            {
+
+                temp =  first;
+
+                while(temp -> next != NULL)
+                {
+                    temp = temp -> next;
+                }
+
+                temp -> next = newn;
+                newn -> prev = temp;
+
+            }
+        }
 
         void InsertAtPos(int iNo, int iPos)
-        {}
+        {
+            PNODE temp = NULL;
+            PNODE newn = NULL;
+            int i= 0,isize = 0;
+
+            isize = Count(first);
+
+            if((iPos < 1) || (iPos > isize + 1))
+            {
+                printf("Invalid position...");
+                return;
+            }
+
+            if(iPos == 1)
+            {
+                InsertFirst(iNo);
+            }
+            else if(iPos == i + isize)
+            {
+                InsertLast(iNo);
+            }
+            else
+            {
+                for(i = 1; i < iPos-1; i++)
+                {
+                     temp = temp -> next;
+                }
+
+                newn -> next = temp -> next;
+                temp -> next -> prev = newn;
+                temp -> next = newn;
+                newn -> prev = temp;
+
+            }
+
+        }
 
         void DeleteFirst()
         {}
@@ -41,13 +126,49 @@ class DoublyLL
         void DeleteLast()
         {}
 
-        void DeleteAtPos(int iPOs)
-        {}
+        void DeleteAtPos(int iPos)
+        {
+            PNODE temp = NULL;
+            PNODE target = NULL;
+
+            int i= 0,isize = 0;
+
+            isize = Count(first);
+
+            if((iPos < 1) || (iPos > isize))
+            {
+                printf("Invalid position...");
+                return;
+            }
+
+            if(iPos == 1)
+            {
+                DeleteFirst();
+            }
+            else if(iPos == i + isize)
+            {
+                DeleteLast();
+            }
+            else
+            {
+                for(i = 1; i < iPos-1; i++)
+                {
+                     temp = temp -> next;
+                }
+
+                target = temp -> next;
+
+                temp -> next = temp -> next -> next;
+
+            }
+        }
 
         void Display()
-        {}
+        {
+            
+        }
 
-        int Count()
+        int Count(PNODE first)
         {
             return iCount;
         }
