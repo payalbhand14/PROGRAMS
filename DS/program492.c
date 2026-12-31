@@ -41,7 +41,7 @@ void InsertLast(PPNODE first,int iNo)
     {
         *first = newn;
     }
-    else   // if LL contains atleast one nod
+    else   // if LL contains atleast one node
     {
         //logic
     }

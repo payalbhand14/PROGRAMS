@@ -37,7 +37,7 @@ class DoublyLL
             newn -> next = NULL;
             newn -> prev = NULL;
 
-            if(first = NULL)
+            if(first == NULL)
             {
                 first = newn;
             }
@@ -47,6 +47,8 @@ class DoublyLL
                 first -> prev = newn;
                 first = newn;
             }
+
+            iCount++;
             
 
         }
@@ -62,7 +64,7 @@ class DoublyLL
             newn -> next = NULL;
             newn -> prev = NULL;
 
-            if(first = NULL)
+            if(first == NULL)
             {
                 first = newn;
             }
@@ -80,19 +82,27 @@ class DoublyLL
                 newn -> prev = temp;
 
             }
+
+            iCount++;
         }
 
         void InsertAtPos(int iNo, int iPos)
         {
             PNODE temp = NULL;
             PNODE newn = NULL;
-            int i= 0,isize = 0;
+            int i= 0;
 
-            isize = Count(first);
+            temp = first;
 
-            if((iPos < 1) || (iPos > isize + 1))
+            newn = new NODE;
+
+            newn -> data = iNo;
+            newn -> next = NULL;
+            newn -> prev = NULL;
+
+            if((iPos < 1) || (iPos > iCount + 1))
             {
-                printf("Invalid position...");
+                cout<<"Invalid position...";
                 return;
             }
 
@@ -100,44 +110,96 @@ class DoublyLL
             {
                 InsertFirst(iNo);
             }
-            else if(iPos == i + isize)
+            else if(iPos == iCount + 1)
             {
                 InsertLast(iNo);
             }
             else
             {
+
                 for(i = 1; i < iPos-1; i++)
                 {
                      temp = temp -> next;
                 }
 
                 newn -> next = temp -> next;
+                newn -> prev = temp;
                 temp -> next -> prev = newn;
                 temp -> next = newn;
-                newn -> prev = temp;
+
+                iCount++;
 
             }
 
         }
 
         void DeleteFirst()
-        {}
+        {
+            PNODE temp = NULL;
+
+            if(first == NULL)
+            {
+                return;
+            }
+            else if(first -> next == NULL)
+            {
+                delete(first);
+                first = NULL;
+            }
+            else
+            {
+                temp = first;
+                first = first -> next;
+                first->prev = NULL;
+
+                delete(temp);
+            }
+
+            iCount--;
+        }
 
         void DeleteLast()
-        {}
+        {
+            PNODE temp = NULL;
+
+            temp = first;
+
+            if(first == NULL)
+            {
+                return;
+            }
+            else if(first -> next == NULL)
+            {
+                delete(first);
+                first = NULL;
+            }
+            else
+            {
+                while(temp -> next != NULL)
+                {
+                    temp = temp ->next;
+                }
+
+                temp -> prev -> next = NULL;
+                delete(temp);
+                
+            }
+
+            iCount--;
+        }
 
         void DeleteAtPos(int iPos)
         {
             PNODE temp = NULL;
             PNODE target = NULL;
 
-            int i= 0,isize = 0;
+            temp = first;
 
-            isize = Count(first);
+            int i= 0;
 
-            if((iPos < 1) || (iPos > isize))
+            if((iPos < 1) || (iPos > iCount))
             {
-                printf("Invalid position...");
+                cout<<"Invalid position...";
                 return;
             }
 
@@ -145,7 +207,7 @@ class DoublyLL
             {
                 DeleteFirst();
             }
-            else if(iPos == i + isize)
+            else if(iPos == iCount)
             {
                 DeleteLast();
             }
@@ -157,18 +219,35 @@ class DoublyLL
                 }
 
                 target = temp -> next;
-
+                
                 temp -> next = temp -> next -> next;
+                target -> next -> prev = temp;
+                
+                delete(target);
+
+                iCount--;
 
             }
         }
 
         void Display()
         {
-            
+            PNODE temp = first;
+
+            cout<<"Elements of linklist are :\n";
+
+            cout<<"NULL <=>";
+
+            while(temp != NULL)
+            {
+                cout<<" | " << temp -> data << " | <=> ";
+                temp = temp -> next;
+            }
+
+            cout<< "NULL\n";
         }
 
-        int Count(PNODE first)
+        int Count()
         {
             return iCount;
         }
@@ -180,7 +259,39 @@ class DoublyLL
 int main()
 {
     DoublyLL obj;
+
+    int iRet = 0;
+
+    obj.InsertFirst(51);
+    obj.InsertFirst(21);
+    obj.InsertFirst(11);
+
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number od nodes : "<<iRet<<endl;
+
+    obj.InsertLast(101);
+    obj.InsertLast(111);
     
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number od nodes : "<<iRet<<endl;
+
+    obj.InsertAtPos(70,4);
+
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number od nodes : "<<iRet<<endl;
+
+    obj.DeleteAtPos(4);
+
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number od nodes : "<<iRet<<endl;
 
     return EXIT_SUCCESS;
 }
